@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-twilight-950: #0f172a;
+  --color-twilight-900: #162033;
+  --color-twilight-800: #1e293b;
+  --color-twilight-700: #29384f;
+  --color-daylight-canvas: #f1f5f9;
+  --color-daylight-card: #f8fafc;
+  --color-accent-blue: #3b82f6;
+  --color-accent-amber: #f59e0b;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #f1f5f9;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom subtle scrollbars for twilight sidebar and daylight chat */
+.scroll-daylight::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-daylight::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-daylight::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+.scroll-daylight::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.scroll-twilight::-webkit-scrollbar {
+  width: 5px;
+}
+.scroll-twilight::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-twilight::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+@keyframes ayush-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ayush-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ayush-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ayush-listen-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes ayush-wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ayush-celebrate-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.1) rotate(-3deg);
+  }
+  60% {
+    transform: scale(1.06) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ayush-spark-burst {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes ayush-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ayush-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+.anim-float {
+  animation: ayush-float 4.2s ease-in-out infinite;
+}
+.anim-orbit {
+  animation: ayush-orbit 7s linear infinite;
+}
+.anim-orbit-fast {
+  animation: ayush-orbit 2.4s linear infinite;
+}
+.anim-orbit-reverse {
+  animation: ayush-orbit-reverse 9s linear infinite;
+}
+.anim-listen-ring {
+  animation: ayush-listen-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.anim-celebrate {
+  animation: ayush-celebrate-pop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+.anim-spark-burst {
+  animation: ayush-spark-burst 1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.anim-fade-up {
+  animation: ayush-fade-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ayush-blink 5.5s ease-in-out infinite;
+}
+
+.anim-wave-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ayush-wave-bar 0.52s ease-in-out infinite;
+}
+.anim-wave-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ayush-wave-bar 0.52s ease-in-out 0.14s infinite;
+}
+.anim-wave-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ayush-wave-bar 0.52s ease-in-out 0.26s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-orbit,
+  .anim-orbit-fast,
+  .anim-orbit-reverse,
+  .anim-listen-ring,
+  .anim-celebrate,
+  .anim-spark-burst,
+  .anim-fade-up,
+  .anim-blink,
+  .anim-wave-1,
+  .anim-wave-2,
+  .anim-wave-3 {
+    animation: none !important;
+  }
+}
